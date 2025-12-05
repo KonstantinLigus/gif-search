@@ -8,7 +8,7 @@ import { Gif } from "@giphy/react-components";
 
 type IGifItem = { gifData: IGif };
 const GifItem: FC<IGifItem> = ({ gifData }) => {
-  const { username, embed_url } = gifData;
+  const { username, embed_url, title } = gifData;
 
   const onCopyBtnClick = () => navigator.clipboard.writeText(embed_url);
   return (
@@ -19,22 +19,21 @@ const GifItem: FC<IGifItem> = ({ gifData }) => {
           width={300}
           style={{ margin: "0 auto", marginBottom: "20px" }}
         />
-        <Typography
-          gutterBottom
-          variant="h5"
-          component="div"
-          sx={{ textAlign: "center" }}
-        >
-          author: <b>{username ? username : "no-name"}</b>
-        </Typography>
         <Box
           sx={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
+            gap: "10px",
           }}
         >
-          <Typography variant="body2" sx={{ color: "text.secondary", mb: 4 }}>
+          <Typography gutterBottom variant="h5" component="div">
+            author: <b>{username ? username : "no-name"}</b>
+          </Typography>
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+            title: <b>{title}</b>
+          </Typography>
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
             {embed_url}
           </Typography>
           <Button onClick={onCopyBtnClick} variant="contained">
