@@ -12,7 +12,7 @@ const GifItem: FC<IGifItem> = ({ gifData }) => {
 
   const onCopyBtnClick = () => navigator.clipboard.writeText(embed_url);
   return (
-    <Card sx={{ maxWidth: 345 }}>
+    <Card /* sx={{ maxWidth: 345 }} */>
       <CardContent>
         <Gif
           gif={gifData}

@@ -1,6 +1,13 @@
 import { TextField, type SxProps } from "@mui/material";
 import type { Theme } from "@mui/material/styles";
-import { useState, type Dispatch, type FC, type SetStateAction } from "react";
+import {
+  useMemo,
+  useState,
+  type Dispatch,
+  type FC,
+  type SetStateAction,
+} from "react";
+import { debounce } from "../helpers";
 
 type ISearchInput = {
   setSearchTerm: Dispatch<SetStateAction<string>>;
@@ -10,10 +17,15 @@ type ISearchInput = {
 const SearchInput: FC<ISearchInput> = ({ setSearchTerm, sx }) => {
   const [inputValue, setInputValue] = useState("");
 
+  const debouncedSetSearchTerm = useMemo(
+    () => debounce(setSearchTerm, import.meta.env.VITE_DEBOUNCE_WAIT),
+    [setSearchTerm]
+  );
+
   const onInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setInputValue(value);
-    setSearchTerm(value);
+    debouncedSetSearchTerm(value);
   };
 
   return (

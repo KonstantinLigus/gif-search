@@ -11,11 +11,10 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [gifData, setGifData] = useState<IGif>();
-  const { useWidth } = useDimensions();
+  const { getWidth } = useDimensions();
 
   return (
-    // <ThemeProvider theme={theme}>
-    <Box sx={{ width: useWidth(), mx: "auto" }}>
+    <Box sx={{ width: getWidth(), mx: "auto" }}>
       <SearchInput setSearchTerm={setSearchTerm} sx={{ mb: "2rem" }} />
       <GifsList
         searchTerm={searchTerm}
@@ -28,7 +27,6 @@ function App() {
         </Modal>
       )}
     </Box>
-    // </ThemeProvider>
   );
 }
 

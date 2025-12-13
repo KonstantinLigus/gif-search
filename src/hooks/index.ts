@@ -5,19 +5,25 @@ const useDimensions = () => {
   const isMedium = useMediaQuery((theme) => theme.breakpoints.up("sm"));
   const isLarge = useMediaQuery((theme) => theme.breakpoints.up("md"));
 
-  const useColumns = () => {
-    if (isLarge) return 4;
-    if (isMedium) return 3;
+  const getColumns = () => {
+    if (isLarge) return 12;
+    if (isMedium) return 9;
     return 1;
   };
 
-  const useWidth = () => {
+  const getWidth = () => {
     if (isLarge) return theme.sizes.desktop;
     if (isMedium) return theme.sizes.tablet;
     return theme.sizes.mobile;
   };
 
-  return { useColumns, useWidth };
+  const getCardWidth = () => {
+    if (isLarge) return theme.cards.desktop;
+    if (isMedium) return theme.cards.tablet;
+    return theme.cards.mobile;
+  };
+
+  return { getColumns, getWidth, getCardWidth };
 };
 
 export { useDimensions };

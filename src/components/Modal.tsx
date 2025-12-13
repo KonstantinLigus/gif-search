@@ -7,29 +7,15 @@ import {
   type SetStateAction,
 } from "react";
 
-// import styled from "@emotion/styled";
-
 const style = {
   position: "absolute",
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  maxWidth: "25%",
   bgcolor: "background.paper",
   border: "2px solid #000",
   boxShadow: 24,
 };
-
-// const Wrapper = styled(Box)`
-//   position: absolute;
-//   top: 50%;
-//   left: 50%;
-//   transform: translate(-50%, -50%);
-//   max-width: 25%;
-//   background-color: "background.paper";
-//   border: 2px solid #000;
-//   box-shadow: 24;
-// `;
 
 type IModal = {
   isModalOpen: boolean;

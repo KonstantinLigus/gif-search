@@ -11,9 +11,21 @@ declare module "@mui/material/styles" {
       tablet: number;
       desktop: number;
     };
+
+    cards: {
+      mobile: number;
+      tablet: number;
+      desktop: number;
+    };
   }
   interface ThemeOptions {
     sizes: {
+      mobile: number;
+      tablet: number;
+      desktop: number;
+    };
+
+    cards: {
       mobile: number;
       tablet: number;
       desktop: number;
@@ -33,6 +45,12 @@ const theme = createTheme({
     mobile: 300,
     tablet: 600,
     desktop: 900,
+  },
+
+  cards: {
+    mobile: 300,
+    tablet: 280,
+    desktop: 290,
   },
 });
 
